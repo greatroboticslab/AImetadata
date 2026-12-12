@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labelviz"
+version = "0.1.0"
+description = "Read label and metadata exports (Roboflow, YOLO, COCO, VOC, Excel, CSV, Laser Labeler) and understand them."
+requires-python = ">=3.10"
+dependencies = [
+  "PyQt6>=6.5", "pandas>=2.0", "numpy>=1.24", "matplotlib>=3.8",
+  "openpyxl>=3.1", "PyYAML>=6.0", "Pillow>=10.0",
+]
+
+[project.scripts]
+labelviz = "labelviz.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["labelviz*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
