@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: labelviz
+Version: 0.1.0
+Summary: Read label and metadata exports (Roboflow, YOLO, COCO, VOC, Excel, CSV, Laser Labeler) and understand them.
+Requires-Python: >=3.10
+Requires-Dist: PyQt6>=6.5
+Requires-Dist: pandas>=2.0
+Requires-Dist: numpy>=1.24
+Requires-Dist: matplotlib>=3.8
+Requires-Dist: openpyxl>=3.1
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: Pillow>=10.0

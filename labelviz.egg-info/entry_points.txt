@@ -1,0 +1,2 @@
+[console_scripts]
+labelviz = labelviz.cli:main

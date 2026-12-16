@@ -21,7 +21,12 @@ python -m labelviz folder --summary                            # print what was 
 ```
 
 `Try demo data` on the welcome screen builds a small Roboflow-style export plus an Excel log so you can
-look around first.
+look around first. The demo is **generated, fake data** (see [Screenshots](#screenshots)).
+
+Use **Open files** (or **Open folder** / **Add files**) in the toolbar, or drop files on the window. Zips,
+Excel sheets, CSVs and folders can all be opened together:
+
+![Open files dialog](docs/images/open-files-dialog.jpg)
 
 ## What it reads
 
@@ -76,6 +81,64 @@ are never skipped (they are meant to be added together). Switch **Skip repeated 
   drawn on it (needs the image files to have been opened too).
 
 Export: **HTML report** (one self-contained file), **Excel workbook**, **CSV files**; every chart has *Save image*.
+
+## Screenshots
+
+> **Note: the data in every screenshot below is fake.** None of it is a real dataset. It is the demo
+> data the app generates for itself (`Try demo data`, built by `labelviz/demo.py`): a made-up
+> Roboflow COCO export (`roboflow_coco_export.zip`: 60 images, 152 boxes, 6 classes, split 70/15/15) and a
+> made-up Excel capture log (`capture_log.xlsx`: lighting, operator, capture time, distance and exposure
+> for each image). The images (blank grey placeholders), boxes, operators (Ana, Ben, Chen), timestamps and
+> measurements were all produced by a random generator, so the numbers and charts only show what the app does, not anything
+> about a real experiment.
+
+### What was found
+
+What each file was taken to be, how the Excel sheet was joined to the images (60 of 60 file names
+matched), what every column was understood as, and the checks (a box outside its image, a class with too
+few boxes, images with no boxes).
+
+![What was found tab](docs/images/what-was-found-tab.jpg)
+
+### Overview
+
+Images and boxes per split, how many boxes each image has, and image sizes.
+
+![Overview tab](docs/images/overview-tab.jpg)
+
+### Classes
+
+Boxes per class (laser classes in orange, object classes in blue), boxes per class by split, and which
+classes appear together in an image.
+
+![Classes tab](docs/images/classes-tab.jpg)
+
+### Boxes
+
+Box size by class and where boxes sit in the image.
+
+![Boxes tab](docs/images/boxes-tab.jpg)
+
+### Attributes and metadata
+
+Object, material and colour read out of the class names (`obj_<object>_<material>_<colour>_<incidence>`),
+plus charts for every column of the Excel metadata.
+
+![Attributes and metadata tab](docs/images/attributes-tab.jpg)
+
+### Explore
+
+Pick a table, a chart type and columns. Here: *Images*, a bar chart of the count by `split`.
+
+![Explore tab](docs/images/explore-tab.jpg)
+
+### Data
+
+Any table, sortable and filterable. The *Images* table here already carries the Excel columns
+(`Lighting`, `Operator`, `Captured on`, ...). Selecting a row previews the image with its boxes (none is selected
+in this screenshot, so the preview pane is empty; the demo's images are plain grey placeholders).
+
+![Data tab](docs/images/data-tab.jpg)
 
 ## Checks it makes
 
